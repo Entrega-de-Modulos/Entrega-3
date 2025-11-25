@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    function:
+      definition: mensagemConsumer
+    stream:
+      bindings:
+        mensagemConsumer-in-0:
+          destination: mensagem
+          content-type: application/json
+          group: mensagemGroup
+      kafka:
+        binder:
+          brokers: localhost:9092
+          auto-create-topics: true
+          consumer-properties:
+            auto.offset.reset: earliest

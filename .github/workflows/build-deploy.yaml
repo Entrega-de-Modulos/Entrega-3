@@ -1,0 +1,26 @@
+name: Lambda Kafka Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v5
+
+      - name: Login Dockerhub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build Imagem
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/lambda-kafka:latest .
+
+      - name: Deploy
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/lambda-kafka:latest
